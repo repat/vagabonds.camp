@@ -84,6 +84,7 @@
         main {
             max-width: 700px;
             padding: 0 1.5rem;
+            flex: 1 0 auto;
         }
 
         p {
@@ -121,7 +122,7 @@
             font-size: 0.9rem;
             color: var(--text-light);
             opacity: 0.7;
-            margin-top: 2rem;
+            margin-top: auto;
             padding-bottom: 1.5rem;
             text-align: center;
             display: flex;
@@ -147,12 +148,6 @@
             align-items: center;
         }
 
-        @media (min-height: 700px) {
-            footer {
-                margin-top: auto;
-            }
-        }
-
         @keyframes drift {
             0% {
                 background-position: 0% 50%;
@@ -161,6 +156,106 @@
             100% {
                 background-position: 100% 50%;
             }
+        }
+
+        .burns-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-width: 320px;
+        }
+
+        .burn-item {
+            padding: 0.75rem 1.25rem;
+            border: 1px solid var(--accent);
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.02);
+            color: var(--accent-light);
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+
+        .timeline {
+            margin: 2rem auto 1rem;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .timeline-list {
+            list-style: none;
+            padding: 2rem 0 0 0;
+            margin: 0;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            position: relative;
+            gap: 0.5rem;
+        }
+
+        .timeline-list::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0.35rem;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent), rgba(214, 185, 140, 0.2));
+        }
+
+        .timeline-item {
+            position: relative;
+            text-align: center;
+            flex: 1;
+            padding-top: 1.25rem;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -1.65rem;
+            width: 0.7rem;
+            height: 0.7rem;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 3px var(--bg-dark);
+            transition: background 0.2s ease;
+        }
+
+        .timeline-item.is-current::before {
+            background: var(--accent-light);
+            box-shadow: 0 0 0 3px var(--bg-dark), 0 0 12px var(--accent-light);
+        }
+
+        .timeline-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .timeline-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .timeline-title {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        #camp-tagline {
+            font-size: 1.5rem;
+            color: var(--accent-light);
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            font-weight: 600;
         }
     </style>
 
@@ -211,27 +306,47 @@
             out our inner demons and dance like the universe is watching.
         </p>
 
-        <p id="camp-tagline" aria-label="Camp slogan"><strong>Next Burns</strong></p>
+        <h2 id="camp-tagline" aria-label="Camp slogan">Next Burns</h2>
 
         <nav aria-label="Main navigation">
-            <ul>
-                <li>
-                    AfrikaBurn 2027
-                </li>
+            <ul class="burns-list">
+                <li class="burn-item">AfrikaBurn 2027</li>
             </ul>
         </nav>
+
+        <section class="timeline" aria-label="Recruitment and planning timeline">
+            <ol class="timeline-list">
+                <li class="timeline-item is-current">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Oct – Nov 2026</span>
+                        <span class="timeline-title">Internal recruitment</span>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Dec 2026</span>
+                        <span class="timeline-title">Public recruitment</span>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Jan – Apr 2027</span>
+                        <span class="timeline-title">Planning phase</span>
+                    </div>
+                </li>
+            </ol>
+        </section>
     </main>
 
     <footer role="contentinfo">
         <small>
             <a href="https://instagram.com/vagabondsburn" target="_blank" aria-label="Vagabonds Instagram">Instagram</a>
-            |
-            <a href="https://www.afrikaburn.org/project_directory/vagabonds" target="_blank"
-                aria-label="AfrikaBurn Project Directory">AB Project Directory</a>
+            <!-- | <a href="https://www.afrikaburn.org/project_directory/vagabonds" target="_blank"
+                aria-label="AfrikaBurn Project Directory">AB Project Directory</a> -->
             |
             <a href="mailto:burn@vagabonds.camp" aria-label="Contact us by email">Contact Us</a>
             <br />
-            Last Update: 2026-10-28
+            Last Update: 2026-11-13
         </small>
     </footer>
 </body>
